@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a bug with NETIO Legacy (KSHELL)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant & Integration Version
+      placeholder: e.g. HA 2026.11.2 / netio_legacy 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: NETIO Model & Firmware
+      placeholder: e.g. Koukaam NETIO-230B, Firmware V2.35
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description & Steps to Reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug Logs (optional, custom_components.netio_legacy)
+      render: text
+    validations:
+      required: false
