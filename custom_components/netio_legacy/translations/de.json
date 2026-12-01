@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit NETIO Legacy (KSHELL) verbinden",
+        "description": "Gib die KSHELL- (Telnet-)Verbindungsdaten deines Koukaam NETIO-230x-Geräts ein.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "encrypted_login": "Gehashte Anmeldung nutzen (clogin / MD5)",
+          "name": "Gerätename (optional)"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des NETIO-Geräts.",
+          "port": "KSHELL-TCP-Port (Standard: 1234).",
+          "encrypted_login": "Optional: nutzt die KSHELL-Challenge-Response-Anmeldung (clogin), damit das Passwort nicht im Klartext gesendet wird. Wird nicht von allen NETIO-230-Firmwares unterstützt.",
+          "name": "Optionaler Anzeigename. Standardmäßig wird der Geräte-Alias oder Host verwendet."
+        }
+      },
+      "reconfigure": {
+        "title": "NETIO Legacy (KSHELL) neu konfigurieren",
+        "description": "Aktualisiere die Verbindungsdaten für dein NETIO-Gerät.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "encrypted_login": "Gehashte Anmeldung nutzen (clogin / MD5)"
+        },
+        "data_description": {
+          "encrypted_login": "Optional: nutzt die KSHELL-Challenge-Response-Anmeldung (clogin), damit das Passwort nicht im Klartext gesendet wird. Wird nicht von allen NETIO-230-Firmwares unterstützt."
+        }
+      },
+      "reauth_confirm": {
+        "title": "NETIO Legacy (KSHELL) erneut authentifizieren",
+        "description": "Die Anmeldung bei {host} ist fehlgeschlagen. Bitte gib die aktualisierten KSHELL-Zugangsdaten ein.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum NETIO-Gerät über KSHELL fehlgeschlagen. Prüfe Host, Port und ob KSHELL/Telnet aktiviert ist.",
+      "clogin_not_supported": "Dieses Gerät unterstützt keine gehashte KSHELL-Anmeldung (clogin). Deaktiviere die Option für Klartext-Anmeldung.",
+      "invalid_auth": "Ungültiger KSHELL-Benutzername oder falsches Passwort.",
+      "unknown": "Beim Verbinden mit dem NETIO-Gerät ist ein unerwarteter Fehler aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieses NETIO-Gerät ist bereits eingerichtet.",
+      "reauth_successful": "Die erneute Authentifizierung war erfolgreich.",
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NETIO Legacy (KSHELL)-Optionen",
+        "description": "Passe Abfrageintervall und Netzwerk-Timeout an.",
+        "data": {
+          "scan_interval": "Abfrageintervall (Sekunden)",
+          "timeout": "Verbindungs-Timeout (Sekunden)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "outlet": {
+        "name": "Ausgang {outlet}"
+      }
+    }
+  },
+  "exceptions": {
+    "outlet_state_unconfirmed": {
+      "message": "NETIO konnte den angeforderten Zustand von Ausgang {outlet} nach zwei Versuchen nicht bestätigen."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "netio_legacy",
+  "name": "NETIO Legacy (KSHELL)",
+  "categories": ["plugs_switches"],
+  "codeowners": ["@redkanoon"],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "documentation": "https://github.com/redkanoon/netio-legacy",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/redkanoon/netio-legacy/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

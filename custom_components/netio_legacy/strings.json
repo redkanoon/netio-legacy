@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to NETIO Legacy (KSHELL)",
+        "description": "Enter the KSHELL (Telnet) connection details of your Koukaam NETIO-230x device.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "encrypted_login": "Use hashed login (clogin / MD5)",
+          "name": "Device name (optional)"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the NETIO device.",
+          "port": "KSHELL TCP port (default: 1234).",
+          "encrypted_login": "Optional: uses KSHELL challenge-response login (clogin) so the password is not sent in plaintext. Only supported by some NETIO-230 firmwares.",
+          "name": "Optional friendly name. Defaults to the device alias or host."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure NETIO Legacy (KSHELL)",
+        "description": "Update the connection details for your NETIO device.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "encrypted_login": "Use hashed login (clogin / MD5)"
+        },
+        "data_description": {
+          "encrypted_login": "Optional: uses KSHELL challenge-response login (clogin) so the password is not sent in plaintext. Only supported by some NETIO-230 firmwares."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate NETIO Legacy (KSHELL)",
+        "description": "Authentication failed for {host}. Please enter the updated KSHELL credentials.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the NETIO device via KSHELL. Verify host, port, and that KSHELL/Telnet is enabled.",
+      "clogin_not_supported": "This device does not support KSHELL hashed login (clogin). Uncheck the option to fall back to plaintext login.",
+      "invalid_auth": "Invalid KSHELL username or password.",
+      "unknown": "Unexpected error occurred while connecting to the NETIO device."
+    },
+    "abort": {
+      "already_configured": "This NETIO device is already configured.",
+      "reauth_successful": "Reauthentication was successful.",
+      "reconfigure_successful": "Reconfiguration was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NETIO Legacy (KSHELL) Options",
+        "description": "Adjust polling interval and network timeout.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "timeout": "Connection timeout (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "outlet": {
+        "name": "Outlet {outlet}"
+      }
+    }
+  },
+  "exceptions": {
+    "outlet_state_unconfirmed": {
+      "message": "NETIO could not confirm the requested state for outlet {outlet} after two attempts."
+    }
+  }
+}
